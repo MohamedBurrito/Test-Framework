@@ -1,0 +1,17 @@
+# Ignore Python Cache
+__pycache__/
+*.pyc
+
+# Ignore Virtual Environments
+venv/
+env/
+
+# Ignore Scan Reports & Logs (Don't leak your findings!)
+reports/
+scan.log
+*.html
+*.json
+ssrf_results.csv
+
+# Ignore System files
+.DS_Store

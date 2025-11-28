@@ -1,0 +1,52 @@
+# ==================================================
+#           DEPI FRAMEWORK CONFIGURATION
+# ==================================================
+
+project:
+  name: "Depi Framework"
+  version: "1.0"
+
+target_url: ""
+output_directory: "reports"
+timeout: 10
+
+http_headers:
+  User-Agent: "Depi-Framework-Scanner/1.0"
+
+# ==================================================
+#              EXTERNAL TOOLS LINKS
+# ==================================================
+tools:
+  # Existing tools...
+  sqlmap:
+    path: "tools/sqlmap/sqlmap.py"
+    args: "--batch --random-agent --level=1 --risk=1 --crawl=3 --forms"
+
+  pwnxss:
+    path: "tools/PwnXSS/pwnxss.py"
+    args: ""
+
+  nuclei:
+    path: "nuclei"
+    args: "-ni -silent"
+
+  # --- NEW ADDITION ---
+  lfiscan:
+    path: "tools/lfiscan/adapter.sh"
+    args: "" 
+
+# ==================================================
+#          INTERNAL MODULE CONFIGURATIONS
+# ==================================================
+wordlists:
+  # Existing wordlists...
+  ssrf: "data/payloads/ssrf.txt"
+  idor_numbers: "data/payloads/numbers.txt"
+  
+  # --- MODIFIED ---
+  # Point this to the payload.txt inside your tool folder
+  lfi: "tools/lfiscan/payload.txt" 
+
+race_condition:
+  threads: 15
+  endpoint: ""
